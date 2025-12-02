@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    networks:
+      - telcox-net
+
+  frontend:
+    build:
+      context: ./telcox-selfcare-frontend
+      dockerfile: Dockerfile
+      args:
+        API_BASE_URL: http://localhost:5000
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - telcox-net
+
+networks:
+  telcox-net:
+    driver: bridge
