@@ -1,0 +1,156 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 20px 14px 32px;
+  background: radial-gradient(circle at 15% 20%, rgba(104, 168, 255, 0.18), transparent 25%),
+              radial-gradient(circle at 85% 10%, rgba(111, 255, 209, 0.12), transparent 22%),
+              #0b1624;
+  color: #f4f7ff;
+}
+
+.dashboard-shell {
+  display: flex;
+  justify-content: center;
+}
+
+.surface {
+  width: min(980px, 100%);
+  background: linear-gradient(135deg, rgba(23, 44, 73, 0.9), rgba(16, 26, 46, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+
+.state {
+  text-align: center;
+  padding: 40px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.state-loading p,
+.state-error p {
+  margin-top: 12px;
+  margin-bottom: 0;
+  color: #d7e3ff;
+}
+
+.state-error {
+  border-color: rgba(255, 99, 132, 0.5);
+  background: rgba(255, 99, 132, 0.08);
+}
+
+.content {
+  display: grid;
+  gap: 18px;
+}
+
+.saldo-card {
+  background: linear-gradient(135deg, #1c2a42, #12375a);
+  border-radius: 16px;
+  padding: 18px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.saldo-card .btn i {
+  font-size: 14px;
+}
+
+.saldo-card .label {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #9fb6d5;
+  font-weight: 700;
+}
+
+.saldo-amount {
+  font-size: 32px;
+  font-weight: 800;
+  color: #7de0ff;
+  margin: 0 12px 0 0;
+}
+
+.circle-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.circle-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 18px 14px 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: visible;
+}
+
+.circle-box svg.meter {
+  width: 180px;
+  height: 180px;
+  margin: 4px auto 0;
+}
+
+.circle-box circle {
+  fill: none;
+  stroke-width: 12px;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  stroke-linecap: round;
+}
+
+.track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.progress {
+  stroke: #7de0ff;
+  stroke-dasharray: 527.79;
+  stroke-dashoffset: 527.79;
+  transition: stroke-dashoffset 0.45s ease;
+}
+
+.progress.minutes {
+  stroke: #6effc7;
+}
+
+.circle-box .value {
+  font-size: 28px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.circle-box p {
+  margin: 8px 0 4px;
+  color: #cddbf3;
+  font-weight: 600;
+}
+
+.circle-box small {
+  color: #9fb6d5;
+}
+
+@media (max-width: 720px) {
+  :host {
+    padding: 16px 12px 28px;
+  }
+
+  .surface {
+    padding: 18px;
+  }
+
+  .circle-row {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}

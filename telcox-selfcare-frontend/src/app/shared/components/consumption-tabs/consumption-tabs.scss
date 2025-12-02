@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tab-bar a {
+  display: block;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #d7e3ff;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.tab-bar a:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.tab-bar a.active {
+  color: #0b1624;
+  background: linear-gradient(135deg, #7dd6ff, #6effc7);
+  border-color: transparent;
+  box-shadow: 0 10px 25px rgba(111, 255, 199, 0.35);
+}

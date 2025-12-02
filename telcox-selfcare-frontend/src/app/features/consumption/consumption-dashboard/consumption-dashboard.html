@@ -1,0 +1,54 @@
+<div class="dashboard-shell">
+  <div class="surface">
+
+   
+
+    <div *ngIf="error" class="state state-error">
+      <p>{{ error }}</p>
+      <button class="btn btn-outline-light btn-sm" (click)="retry()">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        <span class="ms-1">Reintentar</span>
+      </button>
+    </div>
+
+    <div *ngIf="!error" class="content">
+      <div class="saldo-card shadow-sm">
+        <div class="label">Saldo disponible</div>
+        <div class="saldo-amount">${{ saldo }}</div>
+        <button class="btn btn-outline-light btn-sm" (click)="loadData()">
+          <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+          <span class="ms-1 ">Actualizar</span>
+        </button>
+      </div>
+
+      <div class="circle-row">
+        <div class="circle-box shadow-sm">
+          <svg viewBox="0 0 200 200" class="meter">
+            <circle cx="100" cy="100" r="84" class="track"></circle>
+            <circle cx="100" cy="100" r="84"
+                    class="progress"
+                    [style.strokeDashoffset]="calcOffset(datosPerc)">
+            </circle>
+          </svg>
+          <div class="value">{{ datosPerc }}%</div>
+          <p>Datos usados</p>
+          <small>{{ data?.datosConsumidos }} MB / {{ data?.datosPlan }} MB</small>
+        </div>
+
+        <div class="circle-box shadow-sm">
+          <svg viewBox="0 0 200 200" class="meter">
+            <circle cx="100" cy="100" r="84" class="track"></circle>
+            <circle cx="100" cy="100" r="84"
+                    class="progress minutes"
+                    [style.strokeDashoffset]="calcOffset(minutosPerc)">
+            </circle>
+          </svg>
+          <div class="value">{{ minutosPerc }}%</div>
+          <p>Minutos usados</p>
+          <small>{{ data?.minutosConsumidos }} min / {{ data?.minutosPlan }} min</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

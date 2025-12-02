@@ -1,0 +1,22 @@
+<app-toast-container></app-toast-container>
+<a
+  class="error-test-btn"
+  routerLink="/error"
+  [queryParams]="{ mensaje: 'Esta es una pagina de error por prueba.' }"
+>
+  <i class="bi bi-bug" aria-hidden="true"></i>
+  <span class="ms-1">Probar pantalla de error</span>
+</a>
+<div class="app-shell">
+  <header class="app-header">
+    <div>
+      <p class="eyebrow" style="font-size: 25px; font-weight: bold;">TelcoX</p>
+      <h1>Autogestión de telecomunicaciones</h1>
+      <p class="subhead">Consulta tu consumo, historial y datos de cliente en tiempo real.</p>
+    </div>
+  </header>
+  <app-consumption-tabs></app-consumption-tabs>
+  <div class="view-animate">
+    <router-outlet></router-outlet>
+  </div>
+</div>

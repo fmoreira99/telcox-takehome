@@ -1,0 +1,81 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #0b1624;
+}
+
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 12px 0;
+}
+
+.error-test-btn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: #e9f1ff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.error-test-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.app-header {
+  padding: 10px 2px 18px;
+  color: #e9f1ff;
+}
+
+.app-header .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-size: 11px;
+  margin: 0 0 6px;
+  color: #9fb6d5;
+}
+
+.app-header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.app-header .subhead {
+  margin: 0;
+  color: #cddbf3;
+}
+
+.app-shell app-consumption-tabs {
+  display: block;
+}
+
+.view-animate {
+  animation: fadeSlideIn 260ms ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

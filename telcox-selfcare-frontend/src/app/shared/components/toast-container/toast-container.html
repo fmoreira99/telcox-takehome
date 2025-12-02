@@ -1,0 +1,16 @@
+<div class="toast-stack">
+  <div
+    class="toast-card"
+    *ngFor="let toast of toastService.toastList(); trackBy: trackById"
+    [class.info]="toast.type === 'info'"
+    [class.success]="toast.type === 'success'"
+    [class.warning]="toast.type === 'warning'"
+    [class.error]="toast.type === 'error'"
+  >
+    <div class="pill"></div>
+    <div class="message">{{ toast.message }}</div>
+    <button class="close" aria-label="Cerrar" (click)="toastService.dismiss(toast.id)">
+      ×
+    </button>
+  </div>
+</div>

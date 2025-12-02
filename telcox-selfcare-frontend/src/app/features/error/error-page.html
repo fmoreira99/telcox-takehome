@@ -1,0 +1,22 @@
+<div class="error-shell">
+  <div class="error-card shadow-sm">
+    <div class="icon-circle">
+      <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+    </div>
+    <p class="eyebrow">Pantalla de error</p>
+    <h2>Algo no salio bien</h2>
+    <p class="message">
+      {{ message || 'Esta es una pagina de error de prueba.' }}
+    </p>
+    <div class="actions">
+      <button class="btn btn-light" type="button" (click)="goHome()">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span class="ms-1">Volver al inicio</span>
+      </button>
+      <a class="btn btn-outline-light" routerLink="/consumo">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        <span class="ms-1">Intentar de nuevo</span>
+      </a>
+    </div>
+  </div>
+</div>

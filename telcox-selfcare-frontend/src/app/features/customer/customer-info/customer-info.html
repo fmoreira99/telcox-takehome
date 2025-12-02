@@ -1,0 +1,45 @@
+<div class="page-shell">
+  <div class="surface">
+ 
+
+    <div *ngIf="error" class="state state-error">
+      <p>{{ error }}</p>
+      <button class="btn btn-outline-light btn-sm" (click)="retry()">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        <span class="ms-1">Reintentar</span>
+      </button>
+    </div>
+
+    <div *ngIf="data && !error" class="info-card">
+      <div class="header">
+        <div>
+          <p class="eyebrow">Cliente</p>
+          <h3>{{ data.nombre }}</h3>
+        </div>
+        <button class="btn btn-outline-light btn-sm" (click)="loadCustomer()">
+          <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+          <span class="ms-1">Actualizar</span>
+        </button>
+      </div>
+
+      <div class="grid">
+        <div class="item">
+          <p class="label">Linea</p>
+          <h5>{{ data.linea }}</h5>
+        </div>
+        <div class="item">
+          <p class="label">Plan</p>
+          <h5>{{ data.plan }}</h5>
+        </div>
+        <div class="item">
+          <p class="label">Renovacion</p>
+          <h5>{{ data.renovacion }}</h5>
+        </div>
+        <div class="item highlight">
+          <p class="label">Saldo</p>
+          <h5>${{ data.saldo }}</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
